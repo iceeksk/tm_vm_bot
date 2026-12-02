@@ -30,6 +30,7 @@ const adminReplyMode = new Map();
 const mainKeyboard = {
     reply_markup: {
         keyboard: [
+            ["🎓 Освітні програми"],
             ["💰 Вартість навчання", "📍 Адреса"],
             ["📞 Телефон", "✉️ Email"],
             ["🌐 Сайт", "📅 Графік роботи"],
@@ -68,6 +69,10 @@ bot.on("message", async (msg) => {
         await bot.sendMessage(adminId, "✅ Відповідь надіслано користувачу.");
         adminReplyMode.delete(chatId);
         return;
+    }
+
+    if (text === "🎓 Освітні програми") {
+        return bot.sendMessage(chatId, config.programs, mainKeyboard);
     }
 
     if (text === "💰 Вартість навчання") {
